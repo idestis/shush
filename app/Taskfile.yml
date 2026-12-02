@@ -105,11 +105,12 @@ tasks:
       - xcrun swift-format lint --strict --recursive --parallel Shush ShushTests
 
   verify:
-    desc: "The gate for the app: format check, build, tests"
+    desc: "The gate for the app: format check, build, tests, Sparkle key"
     cmds:
       - task: fmt:check
       - task: build
       - task: test
+      - task: sparkle:check
       - echo "app verify passed"
 
   clean:
@@ -185,6 +186,16 @@ tasks:
       - mkdir -p .sparkle
       - curl -fsSL "https://github.com/sparkle-project/Sparkle/releases/download/{{.SPARKLE_VERSION}}/Sparkle-{{.SPARKLE_VERSION}}.tar.xz" | tar -xJ -C .sparkle
 
+  sparkle:check:
+    desc: The built app carries the whole Sparkle public key (a 32-byte EdDSA key, 44 base64 characters)
+    cmds:
+      - |
+        key=$(plutil -extract SUPublicEDKey raw {{.DERIVED}}/Build/Products/Debug/Shush.app/Contents/Info.plist 2>/dev/null || true)
+        if [ -z "$key" ]; then echo "No Sparkle key: updates are off in this build"; exit 0; fi
+        [ "$(printf '%s' "$key" | base64 -d 2>/dev/null | wc -c | tr -d ' ')" = 32 ] || { echo "SUPublicEDKey is not a 32-byte key: '$key'"; exit 1; }
+        echo "Sparkle key ok"
+    silent: true
+
   sparkle:keys:
     desc: "Once: create the Shush EdDSA key in the keychain and write its public key into Config/Sparkle.xcconfig"
     deps: [sparkle:install]
@@ -192,7 +203,9 @@ tasks:
       - "{{.SPARKLE_BIN}}/generate_keys --account {{.SPARKLE_ACCOUNT}} >/dev/null"
       - |
         key=$({{.SPARKLE_BIN}}/generate_keys --account {{.SPARKLE_ACCOUNT}} -p)
-        sed -i '' -E "s|^SPARKLE_PUBLIC_KEY =.*|SPARKLE_PUBLIC_KEY = $key|" {{.SPARKLE_KEY_FILE}}
+        # xcconfig treats "//" as a comment; break it with an empty expansion.
+        escaped=$(printf '%s' "$key" | sed 's|//|/$()/|g')
+        sed -i '' -E "s|^SPARKLE_PUBLIC_KEY =.*|SPARKLE_PUBLIC_KEY = $escaped|" {{.SPARKLE_KEY_FILE}}
         echo "SPARKLE_PUBLIC_KEY = $key written to {{.SPARKLE_KEY_FILE}}; commit it."
 
   # ---------- sign, notarize, publish ----------

@@ -1,3 +1,4 @@
 // Filled by `task app:sparkle:keys`. Public key only; the private key stays in the login keychain.
-// Empty key = updates are off in this build.
-SPARKLE_PUBLIC_KEY = ROMFuzdJzHPvp/AiWz//em2ZEXMJkbpdGEjCFNGII+E=
+// Empty key = updates are off in this build. xcconfig reads "//" as a comment, so a key containing it
+// is written with "/$()/" (an empty expansion) in between; `task app:sparkle:keys` does that.
+SPARKLE_PUBLIC_KEY = ROMFuzdJzHPvp/AiWz/$()/em2ZEXMJkbpdGEjCFNGII+E=
