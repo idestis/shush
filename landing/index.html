@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shush: per-app volume, mute and output for your Mac</title>
+  <meta name="description" content="Shush is a free, open-source Mac menu bar app that gives every app its own volume, mute button and output device. Press ⌥⌘A, type two letters, hush it.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="canonical" href="https://idestis.github.io/shush/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Dmytro Shamenko">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shush">
+  <meta property="og:title" content="Shush: tell any app to hush">
+  <meta property="og:description" content="Per-app volume, mute and output routing for macOS. Free, open source, no account, no analytics.">
+  <meta property="og:url" content="https://idestis.github.io/shush/">
+  <meta property="og:image" content="https://idestis.github.io/shush/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shush's Quick Mixer: a list of apps playing sound, each with its own volume, mute button and output device.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shush: tell any app to hush">
+  <meta name="twitter:description" content="Per-app volume, mute and output routing for macOS. Free and open source.">
+  <meta name="twitter:image" content="https://idestis.github.io/shush/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Shush",
+    "description": "Per-app volume, mute and output routing for macOS, from the menu bar or one shortcut.",
+    "url": "https://idestis.github.io/shush/",
+    "downloadUrl": "https://github.com/idestis/shush/releases/latest/download/Shush.dmg",
+    "image": "https://idestis.github.io/shush/og.png",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 14.2 or later",
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/idestis/shush",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Dmytro Shamenko", "url": "https://www.linkedin.com/in/dmytroshamenko/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Shush home">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="lockup-light.svg">
+          <img src="lockup-dark.svg" alt="" width="132" height="30">
+        </picture>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="https://github.com/idestis/shush">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">Tell any app to hush</h1>
+      <p class="lede">macOS has no volume mixer. Shush gives every app its own volume, mute button and output device. Press <kbd>⌥⌘A</kbd>, type two letters, and turn it down or send it to your headphones.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/idestis/shush/releases/latest/download/Shush.dmg">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/idestis/shush">View on GitHub</a>
+      </div>
+      <p class="fineprint">macOS 14.2 or later · free and open source</p>
+      <figure class="shot">
+        <img src="mixer.jpg" width="1600" height="1000" alt="The Quick Mixer over a desktop: Music, Safari, Slack, Simulator, Podcasts and System Sounds, each with a level meter, an output device button, a volume percentage and a mute button. Music is expanded with an output picker and a volume slider.">
+        <figcaption>The Quick Mixer. <kbd>⌥⌘A</kbd> from anywhere, even over full-screen apps.</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="section wrap" aria-labelledby="features-title">
+      <h2 id="features-title">One mixer for every app</h2>
+      <ul class="grid">
+        <li class="card">
+          <h3>Volume per app</h3>
+          <p>Music at 30% while a call stays at 100%. Changes apply live, without clicks or drift, and are remembered for next time.</p>
+        </li>
+        <li class="card">
+          <h3>Mute one app</h3>
+          <p><kbd>⌥M</kbd> mutes the selected app. <kbd>⌥S</kbd> solos it: everything else goes quiet, and <kbd>⌘Z</kbd> brings it back.</p>
+        </li>
+        <li class="card">
+          <h3>Route to any output</h3>
+          <p>Send Music to your AirPods while Slack stays on the speakers. If the AirPods disconnect, Music moves to your Mac, and back again when they return.</p>
+        </li>
+        <li class="card">
+          <h3>Keyboard first</h3>
+          <p>Type to filter, <kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>←</kbd> <kbd>→</kbd> for volume, <kbd>⌥1</kbd>–<kbd>⌥9</kbd> to pick an output. The shortcut is yours to change.</p>
+        </li>
+        <li class="card">
+          <h3>From the menu bar too</h3>
+          <p>The tray shows your main output and volume, every app playing with its own slider, and where system sounds go.</p>
+        </li>
+        <li class="card">
+          <h3>No driver</h3>
+          <p>Shush uses macOS's own audio taps. Nothing to install in the system, nothing left behind when you quit. Apps you haven't changed are never touched.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap split-shot" aria-labelledby="tray-title">
+      <div>
+        <h2 id="tray-title">Or just click the bars</h2>
+        <p>The menu bar glyph opens a small panel: main output and volume at the top, apps playing below, each with a slider, an output badge (click for the next device, right-click for all) and a mute button.</p>
+      </div>
+      <img src="tray.jpg" width="1000" height="800" alt="The Shush tray under the menu bar: output MacBook Pro Speakers with a volume slider, then Music, Safari, Slack and a muted Simulator, each with an output badge, a mute button and a volume slider, then System sounds on AirPods Max.">
+    </section>
+
+    <section id="shortcuts" class="section wrap" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Quick Mixer keyboard shortcuts</caption>
+          <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>⌥⌘A</kbd></td><td>Open or close the Quick Mixer (reassignable)</td></tr>
+            <tr><td>typing</td><td>Filter apps by name</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Select an app</td></tr>
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Volume down or up by 5%</td></tr>
+            <tr><td><kbd>⌥M</kbd></td><td>Mute or unmute</td></tr>
+            <tr><td><kbd>⌥S</kbd></td><td>Solo: mute every other app</td></tr>
+            <tr><td><kbd>⌥D</kbd></td><td>Open the output picker</td></tr>
+            <tr><td><kbd>⌥1</kbd>–<kbd>⌥9</kbd></td><td>Send the app to output 1 to 9</td></tr>
+            <tr><td><kbd>↵</kbd></td><td>Expand or collapse the selected app</td></tr>
+            <tr><td><kbd>⌘Z</kbd></td><td>Undo a solo</td></tr>
+            <tr><td><kbd>esc</kbd></td><td>Close the picker, clear the search, then close</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="privacy" class="section wrap" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">What Shush does and doesn't do</h2>
+      <div class="split">
+        <div class="card">
+          <h3>Does</h3>
+          <ul class="list list-yes">
+            <li>Asks for System Audio Recording, and nothing else. To change an app's volume or output, Shush takes that app's sound and plays it again itself.</li>
+            <li>Touches only the apps you change. Put an app back to 100%, unmuted, on the default output, and Shush lets go of it.</li>
+            <li>Stores per-app volume, mute and output on your Mac.</li>
+            <li>Checks for updates, if you allow it, by reading the <a href="appcast.xml">update feed</a> on this site.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Doesn't</h3>
+          <ul class="list list-no">
+            <li>Record or save any audio. Sound goes straight from the app to your speakers or headphones.</li>
+            <li>Install an audio driver or system extension.</li>
+            <li>Require an account, or collect analytics or crash reports.</li>
+            <li>Make any other network request. The source is <a href="https://github.com/idestis/shush">open for anyone to check</a>.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fineprint">While Shush controls an app, macOS may show its recording indicator in the menu bar. That's the system telling you an app is reading audio, which is how per-app volume works.</p>
+    </section>
+
+    <section id="ukraine" class="section wrap" aria-labelledby="ukraine-title">
+      <div class="ukraine card">
+        <span class="flag" aria-hidden="true"></span>
+        <div>
+          <h2 id="ukraine-title">Support Ukraine</h2>
+          <p>Shush is made by a developer from Ukraine. If it's useful to you, please consider supporting people in Ukraine.</p>
+          <a class="btn btn-secondary" href="https://u24.gov.ua/">Donate via United24</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Shush is released under the <a href="https://github.com/idestis/shush/blob/main/LICENSE">MIT licence</a>.</p>
+      <p>Made by <a href="https://www.linkedin.com/in/dmytroshamenko/">Dmytro Shamenko</a> · <a href="https://ko-fi.com/dmytroshamenko">Support development on Ko-fi</a></p>
+      <p><a href="https://github.com/idestis/shush">Source code</a> · <a href="https://github.com/idestis/shush/releases">Releases</a></p>
+    </div>
+  </footer>
+</body>
+</html>

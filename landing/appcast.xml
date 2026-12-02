@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Shush</title>
+    <link>https://idestis.github.io/shush/appcast.xml</link>
+    <description>Updates for Shush.</description>
+    <language>en</language>
+  </channel>
+</rss>
