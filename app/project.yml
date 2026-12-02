@@ -1,0 +1,78 @@
+# XcodeGen spec. `task app:gen` writes Shush.xcodeproj (gitignored); edit this file, not the project.
+name: Shush
+options:
+  bundleIdPrefix: io.github.idestis
+  deploymentTarget:
+    macOS: "14.2"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: 3.1.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.10.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MACOSX_DEPLOYMENT_TARGET: "14.2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    GCC_WARN_ABOUT_RETURN_TYPE: YES_ERROR
+    CLANG_WARN_DOCUMENTATION_COMMENTS: YES
+targets:
+  Shush:
+    type: application
+    platform: macOS
+    sources: [Shush]
+    settings:
+      base:
+        PRODUCT_NAME: Shush
+        INFOPLIST_FILE: Shush/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Shush/Resources/Shush.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        # The real-time render path is C (Audio/RealTime); Swift reaches it through this header.
+        SWIFT_OBJC_BRIDGING_HEADER: Shush/Audio/RealTime/Shush-Bridging-Header.h
+    dependencies:
+      - package: KeyboardShortcuts
+      - package: Sparkle
+  ShushTests:
+    type: bundle.unit-test
+    platform: macOS
+    # Not hosted: pure logic is compiled straight into the bundle, so tests never launch the app
+    # (which would create real taps) and run in about a second.
+    sources:
+      - ShushTests
+      - Shush/Core
+      - Shush/Persistence
+      - Shush/Support/Log.swift
+      - Shush/App/AppState.swift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.idestis.shush.tests
+schemes:
+  Shush:
+    build:
+      targets:
+        Shush: all
+        ShushTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [ShushTests]
+    archive:
+      config: Release
