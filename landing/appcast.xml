@@ -5,5 +5,24 @@
     <link>https://idestis.github.io/shush/appcast.xml</link>
     <description>Updates for Shush.</description>
     <language>en</language>
+    <item>
+      <title>0.1.0</title>
+      <pubDate>Wed, 02 Dec 2026 12:59:41 +0000</pubDate>
+      <sparkle:version>1</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<h3>New</h3>
+<ul>
+<li>Group audio processes into apps and plan taps</li>
+<li>Per-app volume, mute and output with Core Audio taps</li>
+<li>Quick Mixer on ⌥⌘A</li>
+<li>Menu bar tray with output, apps playing and system sounds</li>
+<li>Glass settings for shortcut, apps, devices and permission</li>
+<li>App wiring, notifications and updates</li>
+</ul>
+]]></description>
+      <enclosure url="https://github.com/idestis/shush/releases/download/v0.1.0/Shush.dmg" sparkle:edSignature="l1rOlPh77okflfsutxclm7WnDClzTKCNlIiaDTF+k2XuJWRROMGfroHth18H7nBpfocgQCxTKjVyEDrHm2SLDg==" length="2056204" type="application/x-apple-diskimage"/>
+    </item>
   </channel>
 </rss>
