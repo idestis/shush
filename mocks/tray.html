@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu bar tray</title>
+<script>window.DC_LINKS={"Main.dc.html":"overlay.html"};</script>
+<script src="./dc-lite.js"></script>
+<style>body{background:#0b0c10}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#9ccaff}a:hover{color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;outline:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 2px 5px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #64b5ff;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:900px;height:720px;position:relative;overflow:hidden;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#fff;background:#141a33;background-image:radial-gradient(700px 500px at 15% 20%,#2f6bd6 0%,transparent 60%),radial-gradient(600px 600px at 90% 80%,#d6527e 0%,transparent 60%),radial-gradient(500px 400px at 60% 40%,#2aa58f 0%,transparent 60%)">
+
+<div style="position:absolute;inset:0 0 auto 0;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(20,20,30,.28);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);font-size:13px;font-weight:500">
+<div style="display:flex;gap:20px"><span style="font-weight:700">Finder</span><span>File</span><span>Edit</span><span>View</span></div>
+<div style="display:flex;gap:16px;align-items:center">
+<span>100%</span>
+<span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:7px;background:rgba(255,255,255,.26)"><svg width="17" height="17" viewBox="0 0 18 18" fill="#fff" aria-hidden="true"><rect x="1" y="6.5" width="2.25" height="5" rx="1.125"/><rect x="4.75" y="4" width="2.25" height="10" rx="1.125"/><rect x="8.5" y="1.5" width="2.25" height="15" rx="1.125"/><circle cx="13" cy="9" r="1.5" opacity=".8"/><circle cx="16.25" cy="9" r="1.15" opacity=".45"/></svg></span>
+<span>Wed 2 Dec  12:05</span></div>
+</div>
+
+<div role="dialog" aria-label="Sound mixer" style="position:absolute;top:38px;right:96px;width:360px;box-sizing:border-box;padding:8px;border-radius:24px;background:rgba(36,36,48,.48);backdrop-filter:blur(44px) saturate(190%);-webkit-backdrop-filter:blur(44px) saturate(190%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 30px 70px rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.4)">
+
+<div style="padding:10px 12px 12px;border-radius:16px;background:rgba(255,255,255,.08);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span style="font-size:13px;font-weight:700">Output</span>
+<button type="button" onClick="{{cycleMain}}" style="border:0;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{mainIcon}}"/></svg>{{mainName}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/></svg>
+<label for="master" style="position:absolute;left:-9999px">Master volume</label>
+<input id="master" type="range" min="0" max="100" value="{{master}}" onChange="{{setMaster}}" style="flex:1;background:linear-gradient(90deg,rgba(255,255,255,.95) {{master}}%,rgba(255,255,255,.16) {{master}}%)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+</div>
+</div>
+
+<div style="padding:12px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.65)">Apps playing</div>
+
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="4">
+<div style="padding:8px 8px 10px 10px;border-radius:14px;display:flex;flex-direction:column;gap:7px;opacity:{{item.opacity}}">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="flex:none;width:30px;height:30px;border-radius:8px;background:{{item.tint}};box-shadow:inset 0 1px 0 rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">{{item.initial}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column">
+<span style="font-size:13px;font-weight:600">{{item.name}}</span>
+<span style="font-size:11.5px;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{item.sub}}</span>
+</span>
+<button type="button" onClick="{{item.cycle}}" aria-label="{{item.devLabel}}" style="flex:none;border:0;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:{{item.devBg}};font-size:11.5px;font-weight:600">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{item.devIcon}}"/></svg>{{item.devShort}}</button>
+<button type="button" onClick="{{item.toggleMute}}" aria-label="{{item.muteLabel}}" aria-pressed="{{item.muted}}" style="flex:none;width:30px;height:30px;border:0;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:{{item.muteBg}}">
+<sc-if value="{{item.muted}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg></sc-if>
+<sc-if value="{{item.unmuted}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></sc-if>
+</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding-left:40px">
+<label for="t-{{item.id}}" style="position:absolute;left:-9999px">{{item.name}} volume</label>
+<input id="t-{{item.id}}" type="range" min="0" max="100" value="{{item.vol}}" onChange="{{item.setVol}}" style="flex:1;background:linear-gradient(90deg,rgba(255,255,255,.95) {{item.vol}}%,rgba(255,255,255,.16) {{item.vol}}%)">
+<span style="width:34px;text-align:right;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)">{{item.vol}}%</span>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="margin:6px 2px 0;padding:10px 10px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:10px">
+<span style="flex:none;width:30px;height:30px;border-radius:8px;background:#ff9f0a;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600">System sounds</span><span style="font-size:11.5px;color:rgba(255,255,255,.68)">Alerts &amp; UI feedback</span></span>
+<button type="button" onClick="{{cycleSys}}" style="border:0;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:rgba(10,132,255,.8);font-size:11.5px;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sysIcon}}"/></svg>{{sysName}}</button>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:8px 6px 2px;border-top:1px solid rgba(255,255,255,.1)">
+<a href="Main.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600">Open Quick Mixer <span style="opacity:.6">⌥⌘A</span></a>
+<button type="button" aria-label="Settings" style="width:32px;height:32px;border:0;border-radius:10px;background:transparent;display:inline-flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":720}}'>
+var IC = {
+  laptop: 'M5.5 5h13A1.5 1.5 0 0 1 20 6.5V16H4V6.5A1.5 1.5 0 0 1 5.5 5zM2 19h20',
+  display: 'M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 16v3M8 20h8',
+  headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M5 14h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM18 14h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z',
+  homepod: 'M7 6.5C7 4.6 9.2 3 12 3s5 1.6 5 3.5v11c0 1.9-2.2 3.5-5 3.5s-5-1.6-5-3.5zM7 6.5c0 1.2 2.2 2 5 2s5-.8 5-2'
+};
+var DEVS = [
+  { id: 'spk', name: 'MacBook Pro Speakers', short: 'MacBook Pro', icon: IC.laptop },
+  { id: 'disp', name: 'Studio Display Speakers', short: 'Studio Display', icon: IC.display },
+  { id: 'air', name: 'AirPods Max', short: 'AirPods Max', icon: IC.headphones },
+  { id: 'home', name: 'HomePod', short: 'HomePod', icon: IC.homepod }
+];
+function nextDev(id) { var i = DEVS.findIndex(function (d) { return d.id === id; }); return DEVS[(i + 1) % DEVS.length].id; }
+function dev(id) { return DEVS.find(function (d) { return d.id === id; }); }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      master: 64, main: 'spk', sys: 'air',
+      apps: [
+        { id: 'music', name: 'Music', initial: 'M', sub: 'Nils Frahm — Says', tint: '#fa2d48', vol: 72, muted: false, dev: 'spk' },
+        { id: 'safari', name: 'Safari', initial: 'S', sub: 'youtube.com', tint: '#0a84ff', vol: 45, muted: false, dev: 'spk' },
+        { id: 'slack', name: 'Slack', initial: 'S', sub: 'Huddle · 3 people', tint: '#7a4bd8', vol: 80, muted: false, dev: 'air' },
+        { id: 'sim', name: 'Simulator', initial: 'Si', sub: 'iPhone 17 Pro', tint: '#636366', vol: 30, muted: true, dev: 'spk' }
+      ]
+    };
+  }
+  patch(id, p) {
+    this.setState({ apps: this.state.apps.map(function (a) { return a.id === id ? Object.assign({}, a, p) : a; }) });
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    return {
+      master: s.master,
+      mainName: dev(s.main).name,
+      mainIcon: dev(s.main).icon,
+      sysIcon: dev(s.sys).icon,
+      sysName: dev(s.sys).short,
+      setMaster: function (e) { self.setState({ master: +e.target.value }); },
+      cycleMain: function () { self.setState({ main: nextDev(s.main) }); },
+      cycleSys: function () { self.setState({ sys: nextDev(s.sys) }); },
+      items: s.apps.map(function (a) {
+        var d = dev(a.dev);
+        return {
+          id: a.id, name: a.name, initial: a.initial, sub: a.sub, tint: a.tint, vol: a.vol,
+          muted: a.muted, unmuted: !a.muted,
+          opacity: a.muted ? 0.6 : 1,
+          devShort: d.short,
+          devIcon: d.icon,
+          devLabel: a.name + ' plays on ' + d.name + '. Change output',
+          devBg: a.dev === s.main ? 'rgba(255,255,255,.12)' : 'rgba(10,132,255,.8)',
+          muteLabel: (a.muted ? 'Unmute ' : 'Mute ') + a.name,
+          muteBg: a.muted ? 'rgba(255,69,58,.55)' : 'rgba(255,255,255,.1)',
+          toggleMute: function () { self.patch(a.id, { muted: !a.muted }); },
+          setVol: function (e) { self.patch(a.id, { vol: +e.target.value, muted: false }); },
+          cycle: function () { self.patch(a.id, { dev: nextDev(a.dev) }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

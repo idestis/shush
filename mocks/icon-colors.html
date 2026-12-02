@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shush — icon color alternatives</title>
+<script>window.DC_LINKS={"Main.dc.html":"overlay.html"};</script>
+<script src="./dc-lite.js"></script>
+<style>body{background:#0b0c10}</style>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#9ccaff}a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #64b5ff;outline-offset:3px}
+</style>
+</helmet>
+<div style="width:1440px;height:1000px;box-sizing:border-box;padding:64px 72px;background:#0e0f15;color:#fff;font-family:Inter,-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+<div>
+<div style="font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)">Icon color alternatives</div>
+<h1 style="margin:8px 0 0;font-size:40px;font-weight:800;letter-spacing:-.03em">Same shape, five finishes</h1>
+</div>
+<div style="font-size:15px;color:rgba(255,255,255,.7);max-width:460px;text-align:right">Click a finish to see it in the Dock next to white, black and colorful app icons.</div>
+</div>
+
+<div role="radiogroup" aria-label="Icon finish" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px">
+<sc-for list="{{variants}}" as="v" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{v.active}}" onClick="{{v.pick}}" style="padding:26px 18px 20px;border-radius:24px;background:#171822;border:2px solid {{v.ring}};display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<svg viewBox="0 0 512 512" width="150" height="150" aria-hidden="true">
+<defs>
+<linearGradient id="cbg-{{v.id}}" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="{{v.bg1}}"/><stop offset="1" stop-color="{{v.bg2}}"/></linearGradient>
+<linearGradient id="cbar-{{v.id}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{v.bar1}}"/><stop offset="1" stop-color="{{v.bar2}}"/></linearGradient>
+<linearGradient id="crim-{{v.id}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{v.rim}}" stop-opacity="{{v.rimOp}}"/><stop offset=".5" stop-color="{{v.rim}}" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="115" fill="url(#cbg-{{v.id}})"/>
+<rect x="3" y="3" width="506" height="506" rx="112" fill="none" stroke="url(#crim-{{v.id}})" stroke-width="5"/>
+<rect x="92" y="206" width="45" height="100" rx="22.5" fill="url(#cbar-{{v.id}})"/>
+<rect x="167" y="156" width="45" height="200" rx="22.5" fill="url(#cbar-{{v.id}})"/>
+<rect x="242" y="106" width="45" height="300" rx="22.5" fill="url(#cbar-{{v.id}})"/>
+<circle cx="332" cy="256" r="30" fill="{{v.dot}}" opacity=".9"/>
+<circle cx="397" cy="256" r="23" fill="{{v.dot}}" opacity=".45"/>
+</svg>
+<span style="display:flex;flex-direction:column;gap:5px">
+<span style="font-size:17px;font-weight:700">{{v.name}}</span>
+<span style="font-size:13px;line-height:1.45;color:rgba(255,255,255,.68)">{{v.note}}</span>
+</span>
+<sc-if value="{{v.rec}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(48,209,88,.18);color:#9ff0b4">Recommended</span></sc-if>
+</button>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;flex:1">
+<sc-for list="{{docks}}" as="d" hint-placeholder-count="2">
+<div style="position:relative;border-radius:24px;overflow:hidden;background:{{d.wall}};border:1px solid rgba(255,255,255,.08);min-height:300px">
+<span style="position:absolute;top:18px;left:22px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:{{d.labelBg}};color:{{d.labelFg}}">{{d.label}}</span>
+<div style="position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:10px;padding:9px 10px;border-radius:26px;background:{{d.glass}};backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid {{d.glassBorder}};box-shadow:0 12px 40px rgba(0,0,0,.25)">
+<span style="width:64px;height:64px;border-radius:15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);display:flex;flex-direction:column;justify-content:center;gap:7px;padding:0 13px;box-sizing:border-box"><i style="display:block;height:5px;border-radius:3px;background:#e2e2e6"></i><i style="display:block;height:5px;border-radius:3px;background:#e2e2e6"></i><i style="display:block;height:5px;width:60%;border-radius:3px;background:#e2e2e6"></i></span>
+<span style="width:64px;height:64px;border-radius:15px;background:linear-gradient(#ffd34d 0 30%,#fbfbf7 30%);box-shadow:0 1px 3px rgba(0,0,0,.2)"></span>
+<span style="width:64px;height:64px;border-radius:15px;background:#1c1c1e;box-shadow:0 1px 3px rgba(0,0,0,.3);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:15px;box-sizing:border-box"><i style="border-radius:50%;background:#fff"></i><i style="border-radius:50%;background:#fff"></i><i style="border-radius:50%;background:#fff"></i><i style="border-radius:50%;background:#fff"></i><i style="border-radius:50%;background:#fff"></i><i style="border-radius:50%;background:#fff"></i></span>
+<span style="position:relative;display:inline-flex;flex-direction:column;align-items:center">
+<svg viewBox="0 0 512 512" width="64" height="64" aria-label="Shush in the Dock" role="img" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))">
+<defs>
+<linearGradient id="dbg-{{d.id}}" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="{{d.cur.bg1}}"/><stop offset="1" stop-color="{{d.cur.bg2}}"/></linearGradient>
+<linearGradient id="dbar-{{d.id}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{d.cur.bar1}}"/><stop offset="1" stop-color="{{d.cur.bar2}}"/></linearGradient>
+<linearGradient id="drim-{{d.id}}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{d.cur.rim}}" stop-opacity="{{d.cur.rimOp}}"/><stop offset=".5" stop-color="{{d.cur.rim}}" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="115" fill="url(#dbg-{{d.id}})"/>
+<rect x="3" y="3" width="506" height="506" rx="112" fill="none" stroke="url(#drim-{{d.id}})" stroke-width="8"/>
+<rect x="92" y="206" width="45" height="100" rx="22.5" fill="url(#dbar-{{d.id}})"/>
+<rect x="167" y="156" width="45" height="200" rx="22.5" fill="url(#dbar-{{d.id}})"/>
+<rect x="242" y="106" width="45" height="300" rx="22.5" fill="url(#dbar-{{d.id}})"/>
+<circle cx="332" cy="256" r="30" fill="{{d.cur.dot}}" opacity=".9"/>
+<circle cx="397" cy="256" r="23" fill="{{d.cur.dot}}" opacity=".45"/>
+</svg>
+<i style="position:absolute;bottom:-7px;width:4px;height:4px;border-radius:50%;background:{{d.dotColor}}"></i>
+</span>
+<span style="width:64px;height:64px;border-radius:15px;background:linear-gradient(160deg,#5ac8fa,#2b7fe0);box-shadow:0 1px 3px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center"><i style="display:block;width:30px;height:30px;border-radius:50%;border:5px solid #fff;box-sizing:border-box"></i></span>
+<span style="width:64px;height:64px;border-radius:15px;background:#111;box-shadow:0 1px 3px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center"><i style="display:block;width:26px;height:30px;background:#f2f2f2;clip-path:polygon(30% 0,100% 20%,70% 100%,0 75%)"></i></span>
+<span style="width:64px;height:64px;border-radius:15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center"><i style="display:block;width:30px;height:16px;border-top:6px solid #e5243b;border-bottom:6px solid #e5243b;box-sizing:border-box"></i></span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+var VARIANTS = [
+  { id: 'graphite', name: 'Graphite', note: 'Pure monochrome. Quiet and pro, like a studio tool.', bg1: '#55555e', bg2: '#141418', bar1: '#ffffff', bar2: '#e6e6eb', dot: '#ffffff', rim: '#ffffff', rimOp: '.5' },
+  { id: 'midnight', name: 'Midnight + coral', note: 'Near-black with coral dots that echo the wordmark.', bg1: '#2c2c35', bg2: '#060608', bar1: '#ffffff', bar2: '#ececf0', dot: '#ff6b5e', rim: '#ffffff', rimOp: '.42', rec: true },
+  { id: 'porcelain', name: 'Porcelain', note: 'White tile, black marks. Sits with the light icons.', bg1: '#ffffff', bg2: '#e2e2e8', bar1: '#2a2a2e', bar2: '#0b0b0c', dot: '#1c1c1e', rim: '#000000', rimOp: '.1' },
+  { id: 'gold', name: 'Ink + champagne', note: 'Black with brushed-gold marks. The most luxurious.', bg1: '#222120', bg2: '#050505', bar1: '#f7e6c0', bar2: '#bf954e', dot: '#dcb672', rim: '#f7e6c0', rimOp: '.35' },
+  { id: 'coral', name: 'Coral', note: 'Warm and loud. Easy to spot in a busy Dock.', bg1: '#ff8a5c', bg2: '#e2335c', bar1: '#ffffff', bar2: '#fff4f2', dot: '#ffffff', rim: '#ffffff', rimOp: '.55' }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 'midnight' }; }
+  renderVals() {
+    var self = this, sel = this.state.sel;
+    var cur = VARIANTS.find(function (v) { return v.id === sel; });
+    return {
+      cur: cur,
+      variants: VARIANTS.map(function (v) {
+        return Object.assign({}, v, {
+          rec: !!v.rec, active: v.id === sel,
+          ring: v.id === sel ? '#64b5ff' : 'rgba(255,255,255,.08)',
+          pick: function () { self.setState({ sel: v.id }); }
+        });
+      }),
+      docks: [
+        { cur: cur, id: 'light', label: 'Light desktop', wall: 'linear-gradient(150deg,#dfe7f7,#b9c8ea 55%,#cbd6ee)', glass: 'rgba(255,255,255,.45)', glassBorder: 'rgba(255,255,255,.6)', labelBg: 'rgba(255,255,255,.7)', labelFg: '#1c1c1e', dotColor: '#1c1c1e' },
+        { cur: cur, id: 'dark', label: 'Dark desktop', wall: 'linear-gradient(150deg,#1d2233,#0b0d14 60%,#1a1424)', glass: 'rgba(255,255,255,.12)', glassBorder: 'rgba(255,255,255,.16)', labelBg: 'rgba(255,255,255,.12)', labelFg: '#fff', dotColor: '#fff' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

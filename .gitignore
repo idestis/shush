@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Local secrets and signing (see .env.example, app/Config/Signing.example.xcconfig)
+.env
+.env.*
+!.env.example
+app/Config/Signing.xcconfig
+*.p8
+*.p12
+
+# Build output
+app/build/
+app/.sparkle/
+app/Shush.xcodeproj/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+.task/
+
+# Editors and agents
+.idea/
+.vscode/*
+.claude/settings.local.json
+.playwright-mcp/
